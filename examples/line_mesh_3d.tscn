@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://c8nreylx5ly20"]
 
-[ext_resource type="Material" path="res://addons/line_mesh/examples/example_line_mesh_material.tres" id="1_2ci1f"]
+[ext_resource type="Material" uid="uid://bsppv5jv2pfx4" path="res://addons/line_mesh_3d/examples/example_line_mesh_material.tres" id="1_l6hl5"]
 [ext_resource type="Script" uid="uid://df0xv2uh5xvg" path="res://addons/line_mesh_3d/line_mesh_3d.gd" id="2_jplqt"]
-
 
 [sub_resource type="ImmediateMesh" id="ImmediateMesh_kbmch"]
 
@@ -11,8 +10,8 @@ _data = [Vector2(0, 1), 0.0, 0.0, 0, 0]
 point_count = 1
 
 [node name="LineMesh3D" type="MeshInstance3D" unique_id=188117045]
-layers = 32
-material_override = ExtResource("1_2ci1f")
+layers = 33
+material_override = ExtResource("1_l6hl5")
 cast_shadow = 0
 ignore_occlusion_culling = true
 mesh = SubResource("ImmediateMesh_kbmch")
