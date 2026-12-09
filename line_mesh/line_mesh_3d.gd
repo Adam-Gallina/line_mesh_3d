@@ -6,6 +6,7 @@ class_name LineMesh3D
 ## 0 = start, 1 = end
 @export var Width : Curve
 @export var DisplayBillboard = false
+@export var Closed = false
 
 
 func _ready():
@@ -35,7 +36,8 @@ func display_line(positions : PackedVector3Array):
 
 func display_varying_line(positions : PackedVector3Array, widths : Array[float]):
 	if widths.size() == 0:
-		printerr('display_line: too many widths in input, some will be ignored')
+		printerr('display_line: no widths in input')
+		return
 	if widths.size() > positions.size():
 		printerr('display_line: too many widths in input, some will be ignored')
 	elif widths.size() < positions.size():
@@ -43,20 +45,32 @@ func display_varying_line(positions : PackedVector3Array, widths : Array[float])
 		while widths.size() < positions.size():
 			widths.append(widths[-1])
 
+	if Closed:
+		positions.append(positions[0])
+		widths.append(widths[0])
+
 	mesh.clear_surfaces()
 	mesh.surface_begin(PrimitiveMesh.PRIMITIVE_TRIANGLE_STRIP)
 
-	for i in range(positions.size()-1):
+	for i in range(positions.size()):
 		var normal = Vector3.UP if not DisplayBillboard else (get_viewport().get_camera_3d().global_position - global_position).normalized()
 
 		var dir = Vector3.ZERO
 		
-		var to_next = (positions[i+1] if i < positions.size() - 1 else positions[0]) - positions[i]
+		var to_next : Vector3
+		if i < positions.size() - 1:
+			to_next = positions[i+1] - positions[i]
+		elif Closed:  
+			to_next = positions[1] - positions[i]
 		var normal_next = to_next.cross(normal).normalized()
 		dir += normal_next
 
-		var to_prev = positions[i] - (positions[i-1] if i > 0 else positions[positions.size() - 1])
-		var normal_prev = to_prev.cross(normal).normalized()
+		var from_prev : Vector3
+		if i > 0:
+			from_prev = positions[i] - positions[i-1]
+		elif Closed:
+			from_prev = positions[i] - positions[positions.size() - 2]
+		var normal_prev = from_prev.cross(normal).normalized()
 		dir += normal_prev
 
 		dir = dir.normalized()
@@ -71,7 +85,7 @@ func display_varying_line(positions : PackedVector3Array, widths : Array[float])
 
 func display_donut(center : Vector3, inner_radius : float, max_points : int = 18):
 	var points : PackedVector3Array = []
-	var ang = 2 * PI / (max_points-1)
+	var ang = 2 * PI / (max_points)
 
 	var p = Vector3.FORWARD * (inner_radius + MaxWidth / 2)
 	for i in range(max_points):
