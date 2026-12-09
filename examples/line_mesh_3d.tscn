@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://c8nreylx5ly20"]
 
-[ext_resource type="Material" uid="uid://bsppv5jv2pfx4" path="res://addons/line_mesh/examples/example_line_mesh_material.tres" id="1_2ci1f"]
-[ext_resource type="Script" uid="uid://df0xv2uh5xvg" path="res://addons/line_mesh/line_mesh_3d.gd" id="2_jplqt"]
+[ext_resource type="Material" path="res://addons/line_mesh/examples/example_line_mesh_material.tres" id="1_2ci1f"]
+[ext_resource type="Script" uid="uid://df0xv2uh5xvg" path="res://addons/line_mesh_3d/line_mesh_3d.gd" id="2_jplqt"]
+
 
 [sub_resource type="ImmediateMesh" id="ImmediateMesh_kbmch"]
 
